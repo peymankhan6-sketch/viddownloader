@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دانلودر ویدیو | یوتیوب، اینستاگرام، توییتر</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #ef4444;
+            --secondary-color: #f97316;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        header { text-align: center; margin-bottom: 2rem; animation: fadeInDown 0.8s ease; }
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+        .platforms {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .platform-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .url-input-wrapper {
+            position: relative;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Vazirmatn', sans-serif;
+            direction: ltr;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+        }
+
+        .url-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .paste-btn {
+            padding: 0 1.25rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .paste-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .options-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .custom-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            appearance: none;
+            padding-left: 2.5rem;
+        }
+
+        .select-wrapper::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1rem;
+            bottom: 0.9rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .custom-select option {
+            background: #1e293b;
+            color: var(--text-primary);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .download-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .status-message.show { display: block; }
+
+        .status-message.loading {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid #6366f1;
+            color: #818cf8;
+        }
+
+        .status-message.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .preview-card {
+            margin-top: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .preview-card.show { display: block; }
+
+        .preview-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .preview-info {
+            padding: 1.25rem;
+        }
+
+        .preview-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .preview-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .download-link {
+            display: block;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .features {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .options-row { grid-template-columns: 1fr; }
+            .url-input-wrapper { flex-direction: column; }
+            .paste-btn { padding: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-download"></i> دانلودر ویدیو</h1>
+        <p>دانلود سریع و رایگان از پلتفرم‌های محبوب</p>
+        <div class="platforms">
+            <span class="platform-badge"><i class="fa-brands fa-youtube" style="color:#ef4444"></i> YouTube</span>
+            <span class="platform-badge"><i class="fa-brands fa-instagram" style="color:#e1306c"></i> Instagram</span>
+            <span class="platform-badge"><i class="fa-brands fa-twitter" style="color:#1da1f2"></i> Twitter</span>
+            <span class="platform-badge"><i class="fa-brands fa-tiktok" style="color:#fff"></i> TikTok</span>
+            <span class="platform-badge"><i class="fa-solid fa-video" style="color:#f97316"></i> و...</span>
+        </div>
+    </header>
+
+    <div class="main-card">
+        <div class="input-section">
+            <div class="url-input-wrapper">
+                <input 
+                    type="text" 
+                    class="url-input" 
+                    id="urlInput" 
+                    placeholder="لینک ویدیو را اینجا بچسبانید..."
+                    autocomplete="off"
+                >
+                <button class="paste-btn" onclick="pasteFromClipboard()" title="چسباندن از کلیپ‌بورد">
+                    <i class="fa-solid fa-paste"></i>
+                </button>
+            </div>
+
+            <div class="options-row">
+                <div class="select-wrapper">
+                    <label>کیفیت ویدیو</label>
+                    <select class="custom-select" id="qualitySelect">
+                        <option value="1080">1080p (Full HD)</option>
+                        <option value="720" selected>720p (HD)</option>
+                        <option value="480">480p</option>
+                        <option value="360">360p</option>
+                        <option value="max">بالاترین کیفیت</option>
+                        <option value="audio">فقط صدا (MP3)</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <label>فرمت</label>
+                    <select class="custom-select" id="formatSelect">
+                        <option value="mp4">MP4 (ویدیو)</option>
+                        <option value="webm">WebM</option>
+                        <option value="mp3">MP3 (صدا)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="download-btn" id="downloadBtn" onclick="processDownload()">
+                <i class="fa-solid fa-download"></i>
+                <span>دریافت لینک دانلود</span>
+            </button>
+
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <div class="preview-card" id="previewCard">
+            <img class="preview-thumbnail" id="previewThumbnail" src="" alt="thumbnail">
+            <div class="preview-info">
+                <div class="preview-title" id="previewTitle">عنوان ویدیو</div>
+                <div class="preview-meta">
+                    <span id="previewAuthor"><i class="fa-solid fa-user"></i> ---</span>
+                    <span id="previewPlatform"><i class="fa-solid fa-globe"></i> ---</span>
+                </div>
+                <a href="#" class="download-link" id="downloadLink" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-download"></i> دانلود فایل
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="feature-title">سریع و آسان</div>
+            <div class="feature-desc">فقط لینک را بچسبانید و دانلود کنید</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="feature-title">امن و خصوصی</div>
+            <div class="feature-desc">بدون ذخیره اطلاعات شما</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-infinity"></i></div>
+            <div class="feature-title">بدون محدودیت</div>
+            <div class="feature-desc">دانلود نامحدود و رایگان</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>ساخته شده با ❤️ | فقط برای استفاده شخصی</p>
+    </footer>
+
+    <script>
+        // API‌های پشتیبان
+        const APIS = [
+            {
+                name: 'Cobalt',
+                url: 'https://api.cobalt.tools/api/json',
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                buildBody: (url, quality, format) => {
+                    const body = { url };
+                    if (quality === 'audio') {
+                        body.isAudioOnly = true;
+                        body.aFormat = 'mp3';
+                    } else if (quality !== 'max') {
+                        body.vQuality = quality;
+                    }
+                    if (format === 'webm' && quality !== 'audio') {
+                        body.vCodec = 'vp9';
+                    }
+                    return body;
+                },
+                parseResponse: (data) => {
+                    if (data.status === 'stream' || data.status === 'redirect') {
+                        return { success: true, url: data.url };
+                    }
+                    if (data.status === 'picker' && data.picker && data.picker.length > 0) {
+                        return { success: true, url: data.picker[0].url };
+                    }
+                    if (data.status === 'error') {
+                        return { success: false, error: data.error?.code || 'خطای ناشناخته' };
+                    }
+                    return { success: false, error: 'پاسخ نامعتبر' };
+                }
+            }
+        ];
+
+        // استخراج اطلاعات ویدیو از URL
+        function extractVideoInfo(url) {
+            // YouTube
+            let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+            if (match) {
+                const videoId = match[1];
+                return {
+                    platform: 'YouTube',
+                    thumbnail: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+                    title: 'ویدیو یوتیوب',
+                    videoId: videoId
+                };
+            }
+
+            // Instagram
+            match = url.match(/instagram\.com\/(p|reel|tv)\/([a-zA-Z0-9_-]+)/);
+            if (match) {
+                return {
+                    platform: 'Instagram',
+                    thumbnail: '',
+                    title: 'پست اینستاگرام'
+                };
+            }
+
+            // Twitter/X
+            match = url.match(/(twitter\.com|x\.com)\/[a-zA-Z0-9_]+\/status\/(\d+)/);
+            if (match) {
+                return {
+                    platform: 'Twitter/X',
+                    thumbnail: '',
+                    title: 'توییت'
+                };
+            }
+
+            // TikTok
+            match = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/);
+            if (match) {
+                return {
+                    platform: 'TikTok',
+                    thumbnail: '',
+                    title: 'ویدیو تیک‌تاک'
+                };
+            }
+
+            return {
+                platform: 'سایر',
+                thumbnail: '',
+                title: 'ویدیو'
+            };
+        }
+
+        // اعتبارسنجی URL
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // نمایش پیام وضعیت
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.className = `status-message show ${type}`;
+            statusEl.innerHTML = message;
+        }
+
+        function hideStatus() {
+            document.getElementById('statusMessage').className = 'status-message';
+        }
+
+        // چسباندن از کلیپ‌بورد
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('urlInput').value = text;
+            } catch (err) {
+                showStatus('⚠️ اجازه دسترسی به کلیپ‌بورد داده نشده است. لطفاً لینک را دستی وارد کنید.', 'error');
+            }
+        }
+
+        // پردازش دانلود
+        async function processDownload() {
+            const url = document.getElementById('urlInput').value.trim();
+            const quality = document.getElementById('qualitySelect').value;
+            const format = document.getElementById('formatSelect').value;
+            const btn = document.getElementById('downloadBtn');
+            const previewCard = document.getElementById('previewCard');
+
+            // مخفی کردن پیش‌نمایش قبلی
+            previewCard.classList.remove('show');
+            hideStatus();
+
+            // اعتبارسنجی
+            if (!url) {
+                showStatus('⚠️ لطفاً لینک ویدیو را وارد کنید.', 'error');
+                return;
+            }
+
+            if (!isValidUrl(url)) {
+                showStatus('❌ لینک وارد شده معتبر نیست.', 'error');
+                return;
+            }
+
+            // غیرفعال کردن دکمه
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>در حال پردازش...</span>';
+
+            showStatus('⏳ در حال دریافت لینک دانلود... لطفاً صبر کنید.', 'loading');
+
+            try {
+                // استفاده از API Cobalt
+                const api = APIS[0];
+                const body = api.buildBody(url, quality, format);
+
+                const response = await fetch(api.url, {
+                    method: api.method,
+                    headers: api.headers,
+                    body: JSON.stringify(body)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                const result = api.parseResponse(data);
+
+                if (result.success) {
+                    // استخراج اطلاعات ویدیو
+                    const videoInfo = extractVideoInfo(url);
+
+                    // نمایش پیش‌نمایش
+                    if (videoInfo.thumbnail) {
+                        document.getElementById('previewThumbnail').src = videoInfo.thumbnail;
+                        document.getElementById('previewThumbnail').onerror = function() {
+                            this.src = `https://img.youtube.com/vi/${videoInfo.videoId}/hqdefault.jpg`;
+                        };
+                    } else {
+                        document.getElementById('previewThumbnail').src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzYwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWUyOTNiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MCIgZmlsbD0iIzY0NzQ4YiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPvSZq+uIqTwvdGV4dD48L3N2Zz4=';
+                    }
+
+                    document.getElementById('previewTitle').textContent = videoInfo.title;
+                    document.getElementById('previewAuthor').innerHTML = `<i class="fa-solid fa-user"></i> ${videoInfo.platform}`;
+                    document.getElementById('previewPlatform').innerHTML = `<i class="fa-solid fa-globe"></i> آماده دانلود`;
+                    document.getElementById('downloadLink').href = result.url;
+
+                    previewCard.classList.add('show');
+                    showStatus('✅ لینک دانلود آماده شد! روی دکمه دانلود کلیک کنید.', 'success');
+
+                } else {
+                    throw new Error(result.error);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                let errorMsg = error.message;
+                
+                if (errorMsg.includes('Failed to fetch') || errorMsg.includes('NetworkError')) {
+                    errorMsg = 'خطا در ارتباط با سرور. لطفاً اتصال اینترنت خود را بررسی کنید یا چند دقیقه دیگر دوباره تلاش کنید.';
+                } else if (errorMsg.includes('content_too_long') || errorMsg.includes('rate')) {
+                    errorMsg = 'محدودیت موقت سرور. لطفاً چند دقیقه صبر کنید و دوباره تلاش کنید.';
+                } else if (errorMsg.includes('api_fetch') || errorMsg.includes('link')) {
+                    errorMsg = 'این ویدیو قابل دانلود نیست (ممکن است خصوصی یا دارای محدودیت کپی‌رایت باشد).';
+                }
+
+                showStatus(`❌ ${errorMsg}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-download"></i><span>دریافت لینک دانلود</span>';
+            }
+        }
+
+        // ارسال با Enter
+        document.getElementById('urlInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                processDownload();
+            }
+        });
+
+        // تغییر فرمت بر اساس کیفیت
+        document.getElementById('qualitySelect').addEventListener('change', (e) => {
+            const formatSelect = document.getElementById('formatSelect');
+            if (e.target.value === 'audio') {
+                formatSelect.value = 'mp3';
+            }
+        });
+    </script>
+</body>
+</html>
